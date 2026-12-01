@@ -33,9 +33,22 @@ form.addEventListener("submit", async function (event) {
             body: JSON.stringify({ query: "{user{id login}}" })
         });
         const result = await dataResponse.json();
-        console.log(result.data.user[0].login);
+        document.querySelector("#login-page").hidden = true;
+        document.querySelector("#profile").hidden = false;
+        document.querySelector("#user-login").textContent = result.data.user[0].login;
+        document.querySelector("#user-id").textContent = result.data.user[0].id;
     } else {
         error.textContent = "Username or Password does not exist";
     }
+
+
+  
 });
 
+  document.querySelector("#logout").addEventListener("click", function () {
+        localStorage.removeItem("jwt");
+        form.reset();
+        document.querySelector("#login-page").hidden = false;
+        document.querySelector("#profile").hidden = true;
+    
+    });
