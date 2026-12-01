@@ -30,13 +30,18 @@ form.addEventListener("submit", async function (event) {
                 "Authorization": "Bearer " + token,
                 "Content-Type": "application/json"
             },
-            body: JSON.stringify({ query: "{user{id login}}" })
+            body: JSON.stringify({ query: '{user{id login}transaction(where: {type: { _eq: "xp"},eventId: {_eq: 200} }) { amount }}' })
         });
         const result = await dataResponse.json();
         document.querySelector("#login-page").hidden = true;
         document.querySelector("#profile").hidden = false;
         document.querySelector("#user-login").textContent = result.data.user[0].login;
         document.querySelector("#user-id").textContent = result.data.user[0].id;
+        let totalXp = 0;
+        for (const item of result.data.transaction) {
+            totalXp = totalXp + item.amount;
+        }
+        document.querySelector("#user-xp").textContent = totalXp;
     } else {
         error.textContent = "Username or Password does not exist";
     }
