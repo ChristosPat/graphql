@@ -41,7 +41,7 @@ form.addEventListener("submit", async function (event) {
         for (const item of result.data.transaction) {
             totalXp = totalXp + item.amount;
         }
-        document.querySelector("#user-xp").textContent = totalXp;
+        document.querySelector("#user-xp").textContent = Math.round(totalXp/1000) + " kB";
     } else {
         error.textContent = "Username or Password does not exist";
     }
