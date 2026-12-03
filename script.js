@@ -24,36 +24,49 @@ form.addEventListener("submit", async function (event) {
         error.textContent = "";
         const token = await response.json();
         localStorage.setItem("jwt", token);
-        const dataResponse = await fetch(GRAPHQL_URL, {
-            method: "POST",
-            headers: {
-                "Authorization": "Bearer " + token,
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({ query: '{user{id login}transaction(where: {type: { _eq: "xp"},eventId: {_eq: 200} }) { amount }}' })
-        });
-        const result = await dataResponse.json();
-        document.querySelector("#login-page").hidden = true;
-        document.querySelector("#profile").hidden = false;
-        document.querySelector("#user-login").textContent = result.data.user[0].login;
-        document.querySelector("#user-id").textContent = result.data.user[0].id;
-        let totalXp = 0;
-        for (const item of result.data.transaction) {
-            totalXp = totalXp + item.amount;
-        }
-        document.querySelector("#user-xp").textContent = Math.round(totalXp/1000) + " kB";
+        await showProfile(token);
     } else {
         error.textContent = "Username or Password does not exist";
     }
 
 
-  
+
 });
 
-  document.querySelector("#logout").addEventListener("click", function () {
-        localStorage.removeItem("jwt");
-        form.reset();
-        document.querySelector("#login-page").hidden = false;
-        document.querySelector("#profile").hidden = true;
-    
+document.querySelector("#logout").addEventListener("click", function () {
+    localStorage.removeItem("jwt");
+    form.reset();
+    document.querySelector("#login-page").hidden = false;
+    document.querySelector("#profile").hidden = true;
+
+});
+
+async function showProfile(token) {
+    const dataResponse = await fetch(GRAPHQL_URL, {
+        method: "POST",
+        headers: {
+            "Authorization": "Bearer " + token,
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ query: '{user{id login}transaction(where: {type: { _eq: "xp"},eventId: {_eq: 200} }) { amount }}' })
     });
+    const result = await dataResponse.json();
+    if (!result.data){
+        localStorage.removeItem("jwt");
+        return;
+    }
+    document.querySelector("#login-page").hidden = true;
+    document.querySelector("#profile").hidden = false;
+    document.querySelector("#user-login").textContent = result.data.user[0].login;
+    document.querySelector("#user-id").textContent = result.data.user[0].id;
+    let totalXp = 0;
+    for (const item of result.data.transaction) {
+        totalXp = totalXp + item.amount;
+    }
+    document.querySelector("#user-xp").textContent = Math.round(totalXp / 1000) + " kB";
+}
+
+const savedToken = localStorage.getItem("jwt");
+if (savedToken) {
+    showProfile(savedToken);
+}
