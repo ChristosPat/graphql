@@ -48,7 +48,16 @@ async function showProfile(token) {
             "Authorization": "Bearer " + token,
             "Content-Type": "application/json"
         },
-        body: JSON.stringify({ query: '{user{id login}transaction(where: {type: { _eq: "xp"},eventId: {_eq: 200} }) { amount path object{name}}}' })
+        body: JSON.stringify({ query: `{
+            user { id login }
+            transaction(where: { type: { _eq: "xp" }, eventId: { _eq: 200 } }) {
+                amount
+                path
+                object { name }
+            }
+            given: transaction(where: { type: { _eq: "up" } }) { amount }
+            received: transaction(where: { type: { _eq: "down" } }) { amount }
+        }` })
     });
     const result = await dataResponse.json();
 
@@ -66,6 +75,17 @@ async function showProfile(token) {
         totalXp = totalXp + item.amount;
     }
     document.querySelector("#user-xp").textContent = Math.round(totalXp / 1000) + " kB";
+
+        let given = 0;
+        let received = 0;
+    for (const give of result.data.given) {
+        given = given + give.amount;
+    }
+    for (const take of result.data.received) {
+        received = received+take.amount;
+    }
+    document.querySelector("#user-ratio").textContent= (given/received).toFixed(1);
+
 
     const projects = [];
     for (const item of result.data.transaction) {
