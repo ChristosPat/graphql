@@ -48,7 +48,8 @@ async function showProfile(token) {
             "Authorization": "Bearer " + token,
             "Content-Type": "application/json"
         },
-        body: JSON.stringify({ query: `{
+        body: JSON.stringify({
+            query: `{
             user { id login }
             transaction(where: { type: { _eq: "xp" }, eventId: { _eq: 200 } }) {
                 amount
@@ -76,15 +77,16 @@ async function showProfile(token) {
     }
     document.querySelector("#user-xp").textContent = Math.round(totalXp / 1000) + " kB";
 
-        let given = 0;
-        let received = 0;
+    let given = 0;
+    let received = 0;
     for (const give of result.data.given) {
         given = given + give.amount;
     }
     for (const take of result.data.received) {
-        received = received+take.amount;
+        received = received + take.amount;
     }
-    document.querySelector("#user-ratio").textContent= (given/received).toFixed(1);
+    document.querySelector("#user-ratio").textContent = (given / received).toFixed(1);
+    drawLines(given, received);
 
 
     const projects = [];
@@ -120,4 +122,32 @@ function drawBars(projects) {
         bar.appendChild(tip);
         svg.appendChild(bar);
     }
+}
+
+function drawLines(given, received) {
+    const max = Math.max(given, received);
+    const scale = 550 / max;
+    const svg = document.querySelector("#ratio");
+    const rows = [
+        { label: "Given", value: given, y: 15, color: "blue" },
+        { label: "Received", value: received, y: 55, color: "orange" }
+    ];
+
+    for (const row of rows) {
+        const line = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+        line.setAttribute("x", 200);
+        line.setAttribute("y", row.y);
+        line.setAttribute("width", row.value * scale);
+        line.setAttribute("height", 30);
+        line.setAttribute("fill", row.color);
+        svg.appendChild(line);
+
+        const label = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        label.setAttribute("x", 10);
+        label.setAttribute("y", row.y + 17);
+        label.setAttribute("fill", row.color);
+        label.textContent = row.label + " : " + Math.round(row.value / 1000) + " kB";
+        svg.appendChild(label);
+    }
+
 }
