@@ -67,11 +67,16 @@ async function showProfile(token) {
     }
     document.querySelector("#user-xp").textContent = Math.round(totalXp / 1000) + " kB";
 
-    const amounts = [];
-    for (const item of result.data.transaction){
-        amounts.push(item.amount);
+    const projects = [];
+    for (const item of result.data.transaction) {
+        projects.push({ name: item.object.name, amount: item.amount });
     }
-    drawBars(amounts);
+
+    projects.sort(function (a, b) {
+        return b.amount - a.amount;
+    });
+
+    drawBars(projects);
 }
 
 const savedToken = localStorage.getItem("jwt");
@@ -79,17 +84,20 @@ if (savedToken) {
     showProfile(savedToken);
 }
 
-function drawBars(values) {
-    const max = Math.max(...values);
+function drawBars(projects) {
+    const max = projects[0].amount;
     const scale = 120 / max;
     const svg = document.querySelector("#chart");
-    for (let i = 0; i < values.length; i++) {
+    for (let i = 0; i < projects.length; i++) {
         const bar = document.createElementNS("http://www.w3.org/2000/svg", "rect");
         bar.setAttribute("x", 20 + i * 16);
-        bar.setAttribute("y", 140 - values[i]*scale);
+        bar.setAttribute("y", 140 - projects[i].amount * scale);
         bar.setAttribute("width", 12);
-        bar.setAttribute("height", values[i]*scale);
+        bar.setAttribute("height", projects[i].amount * scale);
         bar.setAttribute("fill", "steelblue");
+        const tip = document.createElementNS("http://www.w3.org/2000/svg", "title");
+        tip.textContent = projects[i].name + ":" + projects[i].amount;
+        bar.appendChild(tip);
         svg.appendChild(bar);
     }
 }
