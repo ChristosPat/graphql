@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html>
-    <head>
-        <meta charset="UTF-8">
-        <title>My Profile</title>
-    </head>
-    <body>
-        <div id="login-page">
+
+<head>
+    <meta charset="UTF-8">
+    <title>My Profile</title>
+</head>
+
+<body>
+    <div id="login-page">
         <h1>Login</h1>
         <form>
             <label for="username">Username or email</label>
@@ -15,14 +17,19 @@
             <button type="submit">Login</button>
         </form>
         <p id="error"></p>
-        </div>
-        <div id="profile" hidden>
-            <h1>My Profile</h1>
-            <p>Login: <span id="user-login"></span></p>
-            <p>ID: <span id="user-id"></span></p>
-            <p>XP: <span id="user-xp"></span></p>
-            <button type="button" id="logout">Logout</button>
-        </div>
-        <script src="script.js"></script>
-    </body>
+    </div>
+    <div id="profile" hidden>
+        <h1>My Profile</h1>
+        <p>Login: <span id="user-login"></span></p>
+        <p>ID: <span id="user-id"></span></p>
+        <p>XP: <span id="user-xp"></span></p>
+        <button type="button" id="logout">Logout</button>
+        <h2>Graphs</h2>
+        <svg id="chart" width="800" height="150" style="border: 1px solid black">
+            <line x1="10" y1="140" x2="790" y2="140" stroke="black" />
+        </svg>
+    </div>
+    <script src="script.js"></script>
+</body>
+
 </html>

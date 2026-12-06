@@ -48,10 +48,12 @@ async function showProfile(token) {
             "Authorization": "Bearer " + token,
             "Content-Type": "application/json"
         },
-        body: JSON.stringify({ query: '{user{id login}transaction(where: {type: { _eq: "xp"},eventId: {_eq: 200} }) { amount }}' })
+        body: JSON.stringify({ query: '{user{id login}transaction(where: {type: { _eq: "xp"},eventId: {_eq: 200} }) { amount path object{name}}}' })
     });
     const result = await dataResponse.json();
-    if (!result.data){
+
+    if (!result.data) {
+        console.log(result.errors);
         localStorage.removeItem("jwt");
         return;
     }
@@ -64,9 +66,30 @@ async function showProfile(token) {
         totalXp = totalXp + item.amount;
     }
     document.querySelector("#user-xp").textContent = Math.round(totalXp / 1000) + " kB";
+
+    const amounts = [];
+    for (const item of result.data.transaction){
+        amounts.push(item.amount);
+    }
+    drawBars(amounts);
 }
 
 const savedToken = localStorage.getItem("jwt");
 if (savedToken) {
     showProfile(savedToken);
+}
+
+function drawBars(values) {
+    const max = Math.max(...values);
+    const scale = 120 / max;
+    const svg = document.querySelector("#chart");
+    for (let i = 0; i < values.length; i++) {
+        const bar = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+        bar.setAttribute("x", 20 + i * 16);
+        bar.setAttribute("y", 140 - values[i]*scale);
+        bar.setAttribute("width", 12);
+        bar.setAttribute("height", values[i]*scale);
+        bar.setAttribute("fill", "steelblue");
+        svg.appendChild(bar);
+    }
 }
