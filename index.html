@@ -9,7 +9,7 @@
 </head>
 
 <body>
-    <div id="login-page">
+    <div id="login-page" class="card">
         <h1>Login</h1>
         <form>
             <label for="username">Username or email</label>
@@ -22,18 +22,26 @@
     </div>
     <div id="profile" hidden>
         <h1>My Profile</h1>
-        <p>Login: <span id="user-login"></span></p>
-        <p>ID: <span id="user-id"></span></p>
-        <p>XP: <span id="user-xp"></span></p>
-        <p>Audit ratio: <span id="user-ratio"></span></p>
-        <button type="button" id="logout">Logout</button>
-        <h2>Graphs</h2>
-        <svg id="chart" width="800" height="150" style="border: 1px solid black">
-            <line x1="10" y1="140" x2="790" y2="140" stroke="black" />
-        </svg>
-        <svg id="ratio" width="800" height = "100" style="border: 1px solid black">
-            <line x1="200" y1="10" x2="200" y2="90" stroke="black"/>
-        </svg>
+        <div class="card">
+            <p>Login: <span id="user-login"></span></p>
+            <p>ID: <span id="user-id"></span></p>
+            <p>XP: <span id="user-xp"></span></p>
+            <p>Audit ratio: <span id="user-ratio"></span></p>
+            <button type="button" id="logout">Logout</button>
+        </div>
+        <div class="card">
+            <h2>XP per project</h2>
+            <svg id="chart" width="800" height="150">
+                <line x1="10" y1="140" x2="790" y2="140" stroke="black" />
+            </svg>
+        </div>
+
+        <div class="card">
+            <h2>Audits</h2>
+            <svg id="ratio" width="800" height="100">
+                <line x1="200" y1="10" x2="200" y2="90" stroke="black" />
+            </svg>
+        </div>
     </div>
     <script src="script.js"></script>
 </body>
