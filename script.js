@@ -53,7 +53,7 @@ async function showProfile(token) {
         body: JSON.stringify({
             query: `{
             user { id login }
-            transaction(where: { type: { _eq: "xp" }, eventId: { _eq: 200 } }) {
+            transaction(where: { type: { _eq: "xp" }, event: { path: {_eq: "/athens/div-01"}} }) {
                 amount
                 path
                 createdAt
@@ -104,6 +104,8 @@ async function showProfile(token) {
         received = received + take.amount;
     }
     document.querySelector("#user-ratio").textContent = (given / received).toFixed(1);
+    clearChart(document.querySelector("#chart"));
+    clearChart(document.querySelector("#ratio"));
     drawLines(given, received);
 
 
@@ -191,4 +193,11 @@ function drawProgress(points) {
     line.setAttribute("stroke", "steelblue");
     line.setAttribute("stroke-width", 2);
     svg.appendChild(line);
+}
+
+function clearChart(svg) {
+    const shapes = svg.querySelectorAll("polyline, rect, text");
+    for (const shape of shapes) {
+        shape.remove();
+    }
 }
