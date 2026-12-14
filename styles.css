@@ -107,3 +107,19 @@ header button:hover {
     
     padding: 30px 20px 0;
 }
+
+#profile {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+}
+
+#sidebar {
+    flex: 1;
+}
+
+#charts {
+    flex: 2;
+    max-height: 80vh;
+    overflow-y: auto;
+}
