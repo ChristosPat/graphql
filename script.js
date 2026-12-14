@@ -37,6 +37,8 @@ document.querySelector("#logout").addEventListener("click", function () {
     localStorage.removeItem("jwt");
     form.reset();
     document.querySelector("#login-page").hidden = false;
+    document.querySelector("#welcome").hidden = false;
+    document.querySelector("#logout").hidden = true;
     document.querySelector("#profile").hidden = true;
 
 });
@@ -68,6 +70,8 @@ async function showProfile(token) {
         return;
     }
     document.querySelector("#login-page").hidden = true;
+    document.querySelector("#welcome").hidden = true;
+    document.querySelector("#logout").hidden = false;
     document.querySelector("#profile").hidden = false;
     document.querySelector("#user-login").textContent = result.data.user[0].login;
     document.querySelector("#user-id").textContent = result.data.user[0].id;

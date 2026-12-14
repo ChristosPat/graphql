@@ -5,12 +5,26 @@
     <meta charset="UTF-8">
     <title>My Profile</title>
     <link rel="stylesheet" href="styles.css">
-    <link rel="icon" type="image/png" href="Patelis-logo.png">
+    <link rel="icon" type="image/png" href="images/Patelis-logo.png">
 </head>
 
 <body>
+    <header>
+        <div>
+            <img src="images/sima_zone_mayro.png" alt="Zone01" height="30">
+            <span>Zone01 Profile</span>
+        </div>
+        <div>
+            <img src="images/Patelis avatar spin.webp" alt="Patelis" height="30">
+            <button type="button" id="logout" hidden>Logout</button>
+        </div>
+    </header>
+    <div id="welcome">
+        <h1>Welcome to Zone01 statistics by Patelis Christos</h1>
+        <p>Please enter your credentials</p>
+    </div>
     <div id="login-page" class="card">
-        <h1>Login</h1>
+
         <form>
             <label for="username">Username or email</label>
             <input type="text" id="username"><br>
@@ -27,7 +41,7 @@
             <p>ID: <span id="user-id"></span></p>
             <p>XP: <span id="user-xp"></span></p>
             <p>Audit ratio: <span id="user-ratio"></span></p>
-            <button type="button" id="logout">Logout</button>
+
         </div>
         <div class="card">
             <h2>XP per project</h2>

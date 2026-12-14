@@ -2,11 +2,11 @@ body::before {
     content: "";
     position: fixed;
     inset: 0;
-    background-image: url("Patelis-logo.png");
+    background-image: url("images/Patelis-logo.png");
     background-repeat: no-repeat;
     background-position: center;
-    background-size: 800px;
-    opacity: 0.15;
+    background-size: 650px;
+    opacity: 0.25;
     z-index: -1;
     pointer-events: none;
 }
@@ -16,13 +16,13 @@ body {
     font-family: Arial, sans-serif;
     background-color: #f4f6f8;
     color: #222222;
-    max-width: 900px;
+    
     margin: 0 auto;
-    padding: 20px;
+    
 }
 
 h1 {
-    font-size: large;
+    font-size: xx-large;
     font-style: italic;
     color: cornflowerblue;
 }
@@ -41,6 +41,7 @@ label {
 input {
     width: 100%;
     padding: 8px;
+    border-radius: 10px;
     margin-top: 4px;
     box-sizing: border-box;
 }
@@ -66,9 +67,43 @@ button:hover {
 }
 
 .card {
-    background-color: white;
+    background-color: rgba(255, 255, 255, 0.021);
     padding: 20px;
     margin-bottom: 20px;
     border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0);
+}
+
+header {
+    background-color: cornflowerblue;
+    color: white;
+    padding: 5px 20px;
+    font-weight: bold;
+    
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    justify-content: space-between;
+}
+
+header div {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+header button {
+    margin-top: 0;
+    background-color: white;
+    color: cornflowerblue;
+}
+
+header button:hover {
+    background-color: #d8ddec;
+}
+
+#welcome {
+    text-align: center;
+    
+    padding: 30px 20px 0;
 }
