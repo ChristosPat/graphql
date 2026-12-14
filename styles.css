@@ -115,6 +115,9 @@ header button:hover {
     padding: 20px;
 }
 
+#profile[hidden] {
+    display: none;
+}
 #sidebar {
     flex: 1;
 }
