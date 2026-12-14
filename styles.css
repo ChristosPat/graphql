@@ -67,11 +67,12 @@ button:hover {
 }
 
 .card {
-    background-color: rgba(255, 255, 255, 0.021);
+    background-color: rgba(224, 144, 144, 0.203);
     padding: 20px;
     margin-bottom: 20px;
     border-radius: 12px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0);
+    box-shadow: 0 2px 8px rgba(112, 109, 109, 0.273);
+    
 }
 
 header {

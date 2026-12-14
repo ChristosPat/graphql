@@ -56,6 +56,7 @@ async function showProfile(token) {
             transaction(where: { type: { _eq: "xp" }, eventId: { _eq: 200 } }) {
                 amount
                 path
+                createdAt
                 object { name }
             }
             given: transaction(where: { type: { _eq: "up" } }) { amount }
@@ -69,6 +70,19 @@ async function showProfile(token) {
         localStorage.removeItem("jwt");
         return;
     }
+
+    const byDate = [...result.data.transaction];
+    byDate.sort(function (a, b) {
+        return new Date(a.createdAt) - new Date(b.createdAt);
+    });
+
+    const points = [];
+    let running = 0;
+    for (const item of byDate) {
+        running = running + item.amount;
+        points.push({ date: item.createdAt, total: running });
+    }
+
     document.querySelector("#login-page").hidden = true;
     document.querySelector("#welcome").hidden = true;
     document.querySelector("#logout").hidden = false;
@@ -102,7 +116,8 @@ async function showProfile(token) {
         return b.amount - a.amount;
     });
 
-    drawBars(projects);
+    //drawBars(projects);
+    drawProgress(points);
 }
 
 const savedToken = localStorage.getItem("jwt");
@@ -154,4 +169,26 @@ function drawLines(given, received) {
         svg.appendChild(label);
     }
 
+}
+
+function drawProgress(points) {
+    const svg = document.querySelector("#chart");
+    const first = new Date(points[0].date).getTime();
+    const last = new Date(points[points.length - 1].date).getTime();
+    const maxTotal = points[points.length - 1].total;
+
+    let coords = "";
+    for (const p of points) {
+        const t = new Date(p.date).getTime();
+        const x = 20 + (t - first) * 760 / (last - first);
+        const y = 140 - p.total * (120 / maxTotal);
+        coords = coords + x + "," + y + " ";
+    }
+
+    const line = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+    line.setAttribute("points", coords);
+    line.setAttribute("fill", "none");
+    line.setAttribute("stroke", "steelblue");
+    line.setAttribute("stroke-width", 2);
+    svg.appendChild(line);
 }
