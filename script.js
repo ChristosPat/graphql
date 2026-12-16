@@ -80,7 +80,7 @@ async function showProfile(token) {
     let running = 0;
     for (const item of byDate) {
         running = running + item.amount;
-        points.push({ date: item.createdAt, total: running });
+        points.push({ date: item.createdAt, total: running, name: item.object.name, amount: item.amount });
     }
 
     document.querySelector("#login-page").hidden = true;
@@ -185,7 +185,19 @@ function drawProgress(points) {
         const x = 20 + (t - first) * 760 / (last - first);
         const y = 140 - p.total * (120 / maxTotal);
         coords = coords + x + "," + y + " ";
+        const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        dot.setAttribute("cx", x);
+        dot.setAttribute("cy", y);
+        dot.setAttribute("r", 4);
+        dot.setAttribute("fill", "steelblue");
+
+        const tip = document.createElementNS("http://www.w3.org/2000/svg", "title");
+        tip.textContent = p.name + ": " + p.date.slice(0, 10) + ", " + Math.round(p.amount / 1000) + " kB";
+        dot.appendChild(tip);
+        svg.appendChild(dot)
     }
+
+
 
     const line = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
     line.setAttribute("points", coords);
@@ -196,7 +208,7 @@ function drawProgress(points) {
 }
 
 function clearChart(svg) {
-    const shapes = svg.querySelectorAll("polyline, rect, text");
+    const shapes = svg.querySelectorAll("polyline, rect, text, circle");
     for (const shape of shapes) {
         shape.remove();
     }
