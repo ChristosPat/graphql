@@ -87,3 +87,49 @@ function clearChart(svg) {
         shape.remove();
     }
 }
+
+function drawDonut(given, received) {
+    const svg = document.querySelector("#donut");
+    const radius = 60;
+    const circumference = 2 * Math.PI * radius;
+    const share = given / (given + received);
+
+    const base = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    base.setAttribute("cx", 100);
+    base.setAttribute("cy", 100);
+    base.setAttribute("r", radius);
+    base.setAttribute("fill", "none");
+    base.setAttribute("stroke", "orange");
+    base.setAttribute("stroke-width", 30);
+    const baseTip = document.createElementNS("http://www.w3.org/2000/svg", "title");
+    baseTip.textContent = "Received: " + Math.round(received / 1000) + " kB";
+    base.appendChild(baseTip);
+    svg.appendChild(base);
+
+    const arc = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+    arc.setAttribute("cx", 100);
+    arc.setAttribute("cy", 100);
+    arc.setAttribute("r", radius);
+    arc.setAttribute("fill", "none");
+    arc.setAttribute("stroke", "blue");
+    arc.setAttribute("stroke-width", 30);
+    const dash = share * circumference;
+    arc.setAttribute("stroke-dasharray", dash + " " + (circumference - dash));
+    arc.setAttribute("transform", "rotate(-90 100 100)");
+    const arcTip = document.createElementNS("http://www.w3.org/2000/svg", "title");
+    arcTip.textContent = "Given: " + Math.round(given / 1000) + " kB";
+    arc.appendChild(arcTip);
+    svg.appendChild(arc);
+
+    const center = document.createElementNS("http://www.w3.org/2000/svg", "text");
+    center.setAttribute("x", 100);
+    center.setAttribute("y", 105);
+    center.setAttribute("text-anchor", "middle");
+    center.setAttribute("font-size", 24);
+    center.textContent = (given / received).toFixed(1);
+    svg.appendChild(center);
+
+
+
+
+}

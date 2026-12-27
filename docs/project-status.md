@@ -18,19 +18,20 @@ _Τελευταία ενημέρωση: 14/12/2026 (βράδυ: μπάρα, δι
 | Αρχείο | Τι κάνει |
 |---|---|
 | `index.html` | μπάρα `<header>` (σήμα, τίτλος, avatar, Logout), καλωσόρισμα `#welcome`, κάρτα login `#login-page`, και προφίλ `#profile` (κρυφό μέχρι το login) με δύο κουτιά: `#sidebar` (στοιχεία, 1/3) και `#charts` (γραφήματα, 2/3) |
-| `script.js` | login, JWT, ερωτήματα, γραφήματα |
+| `script.js` | login, JWT, ερωτήματα, γέμισμα προφίλ (`showProfile`) |
+| `charts.js` | ζωγραφική των γραφημάτων (`drawProgress`, `drawLines`, `drawBars`, `clearChart`). Φορτώνεται **πριν** το `script.js` στο `index.html` |
 | `styles.css` | εμφάνιση: μπάρα (flexbox), διάταξη 1/3 - 2/3, κάρτες (σχεδόν διάφανες), κουμπιά, υδατογράφημα |
 | `images/` | `Patelis-logo.png` (favicon και υδατογράφημα), `sima_zone_mayro.png` και `sima_zone_kitrino.png` (σήματα Zone01), `Patelis avatar spin.webp` (avatar στη μπάρα, έχει κενά στο όνομα: αν δεν φορτώνει online, μετονομασία) |
 | `docs/` | εκφώνηση (αγγλικά και ελληνικά), σκονάκια, audit |
 
-### Συναρτήσεις του `script.js`
+### Συναρτήσεις
 
 | Συνάρτηση | Ρόλος |
 |---|---|
-| `showProfile(token)` | φέρνει τα δεδομένα, γεμίζει το προφίλ, καλεί τα γραφήματα |
-| `drawProgress(points)` | **γράφημα γραμμής:** αθροιστικά XP με τον χρόνο (`<polyline>`), ενεργό στο `#chart` |
-| `drawBars(projects)` | παλιό γράφημα XP ανά project (ραβδάκια). Η κλήση του είναι σε σχόλιο, ο κώδικας μένει |
-| `drawLines(given, received)` | γράφημα audits (δύο οριζόντιες μπάρες με ετικέτες) |
+| `showProfile(token)` (`script.js`) | φέρνει τα δεδομένα, γεμίζει το προφίλ, καλεί τα γραφήματα |
+| `drawProgress(points)` (`charts.js`) | **γράφημα γραμμής:** αθροιστικά XP με τον χρόνο (`<polyline>`), ενεργό στο `#chart` |
+| `drawBars(projects)` (`charts.js`) | παλιό γράφημα XP ανά project (ραβδάκια). Η κλήση του είναι σε σχόλιο, ο κώδικας μένει |
+| `drawLines(given, received)` (`charts.js`) | γράφημα audits (δύο οριζόντιες μπάρες με ετικέτες) |
 
 Το κουμπί **Logout** έχει δικό του `addEventListener` **έξω** από το `submit`. Αυτό που στήνεται μία φορά μπαίνει έξω.
 
@@ -70,6 +71,8 @@ git push github main      # GitHub, ανανεώνει και τη σελίδα
 - Προφίλ: login, id, XP, audit ratio
 - Γράφημα 1: **XP με τον χρόνο** (γραμμή, αθροιστικά, SVG `<polyline>`)
 - Γράφημα 2: audits given και received (ραβδάκια, SVG)
+- Τελείες με tooltip (όνομα project, ημερομηνία, kB) πάνω στη γραμμή XP, με σωστή σειρά στρωμάτων (γραμμή πρώτα, τελείες από πάνω)
+- Διαχωρισμός κώδικα: ζωγραφική στο `charts.js`, δεδομένα και login στο `script.js` (δύο `<script>`, χωρίς `import`)
 - Καθάρισμα γραφημάτων (`clearChart`) πριν από κάθε ζωγραφιά: το re-login δεν διπλασιάζει πια τις γραμμές
 - Φίλτρο XP με `path`, δοκιμασμένο με δεύτερο χρήστη
 - Εμφάνιση με CSS: μπάρα με σήματα, καλωσόρισμα, διάταξη 1/3 - 2/3 με flexbox, Logout στη μπάρα (φαίνεται μόνο όταν είσαι συνδεδεμένος)
@@ -77,11 +80,10 @@ git push github main      # GitHub, ανανεώνει και τη σελίδα
 
 ## 🗺️ Επόμενα βήματα
 
-1. 📍 Τελείες με tooltip (`<circle>` + `<title>` με όνομα project) στη γραμμή XP
-2. 🍩 Τρίτο γράφημα άλλου τύπου (π.χ. donut Given/Received)
-3. 🧪 **Δικό μας GraphiQL** (bonus του audit): πλαίσιο ερωτήματος, κουμπί Run, περιοχή απάντησης
-4. 📱 Προσαρμογή σε κινητό: `viewBox` στα `<svg>` (σταθερό πλάτος 800 τώρα)
-5. 🎯 Γράφημα **δεξιοτήτων** (`skill_…`) ως bonus
+1. 🍩 Τρίτο γράφημα άλλου τύπου (π.χ. donut Given/Received)
+2. 🧪 **Δικό μας GraphiQL** (bonus του audit): πλαίσιο ερωτήματος, κουμπί Run, περιοχή απάντησης
+3. 📱 Προσαρμογή σε κινητό: `viewBox` στα `<svg>` (σταθερό πλάτος 800 τώρα)
+4. 🎯 Γράφημα **δεξιοτήτων** (`skill_…`) ως bonus
 
 Δες και το [audit-questions.md](audit-questions.md).
 
@@ -93,4 +95,5 @@ git push github main      # GitHub, ανανεώνει και τη σελίδα
 - Συνηθισμένα λάθη του χρήστη: προσθέτει ολόκληρο το αντικείμενο αντί για `.amount`/`.total` (δίνει `NaN` ή `[object Object]`), και χρησιμοποιεί σύνταξη Python (`[0:5]` → `.slice(0, 5)`). Σχόλια: JS `//`, CSS `/* */`, HTML `<!-- -->`.
 - **Παγίδα `hidden`:** αν ένα στοιχείο έχει δικό του `display` στο CSS (π.χ. `#profile { display: flex }`), το `hidden` δεν κρύβει πια. Λύση: `#profile[hidden] { display: none; }`.
 - Το VS Code τρέχει σε **Linux**: μορφοποίηση = `Ctrl+Shift+I`.
+- Σημείωση: το `clearChart` σβήνει μόνο `polyline, rect, text, circle`. **Κάθε νέο σχήμα (π.χ. `path` για donut) πρέπει να μπει στη λίστα**, αλλιώς διπλασιάζεται στο re-login.
 - Σημείο αποθήκευσης (commit) μετά από κάθε κομμάτι που δουλεύει.

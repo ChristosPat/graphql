@@ -106,7 +106,9 @@ async function showProfile(token) {
     document.querySelector("#user-ratio").textContent = (given / received).toFixed(1);
     clearChart(document.querySelector("#chart"));
     clearChart(document.querySelector("#ratio"));
+    clearChart(document.querySelector("#donut"));
     drawLines(given, received);
+    drawDonut(given, received);
 
 
     const projects = [];
