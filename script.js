@@ -179,6 +179,13 @@ function drawProgress(points) {
     const last = new Date(points[points.length - 1].date).getTime();
     const maxTotal = points[points.length - 1].total;
 
+    const line = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+
+    line.setAttribute("fill", "none");
+    line.setAttribute("stroke", "steelblue");
+    line.setAttribute("stroke-width", 2);
+    svg.appendChild(line);
+
     let coords = "";
     for (const p of points) {
         const t = new Date(p.date).getTime();
@@ -195,16 +202,11 @@ function drawProgress(points) {
         tip.textContent = p.name + ": " + p.date.slice(0, 10) + ", " + Math.round(p.amount / 1000) + " kB";
         dot.appendChild(tip);
         svg.appendChild(dot)
+
+
     }
 
-
-
-    const line = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
     line.setAttribute("points", coords);
-    line.setAttribute("fill", "none");
-    line.setAttribute("stroke", "steelblue");
-    line.setAttribute("stroke-width", 2);
-    svg.appendChild(line);
 }
 
 function clearChart(svg) {
